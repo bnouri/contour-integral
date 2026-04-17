@@ -1,0 +1,69 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\begin{document}
+
+\section*{Evaluation of the Integral $J$}
+
+\hfill \includegraphics[scale=1]{img/contour.png}
+
+The goal is to compute the integral:
+\[
+J = \int_{0}^{\infty} \frac{\sqrt[2n]{x}}{x^2+6x+8} \, dx = \int_{0}^{\infty} \frac{e^{\frac{\ln z}{2n}}}{(z+2)(z+4)} \, dz
+\]
+
+\subsection*{1. Residue Theorem}
+
+Let $f(z) = \frac{e^{\frac{\ln z}{2n}}}{(z+2)(z+4)}$, with poles at $z = -2, -4$ and $z \neq 0$.
+The contour $C$ consists of paths $\Gamma, \gamma, \mathcal{R},$ and $\varepsilon$.
+
+\[
+\oint_{C} f(z) \, dz = \int_{\Gamma} f(z) \, dz + \int_{\gamma} f(z) \, dz + \int_{\varepsilon}^{R} f(z) \, dz + \int_{R}^{\varepsilon} f(z) \, dz
+\]
+
+Applying the Residue Theorem:
+\begin{align*}
+\oint_{C} f(z) \, dz &= 2\pi i \sum \text{Res}(f) = 2\pi i \left( \lim_{z \to -2} \frac{\sqrt[2n]{z}}{z+4} + \lim_{z \to -4} \frac{\sqrt[2n]{z}}{z+2} \right) \\
+&= 2\pi i \left( \frac{e^{\frac{i\pi}{2n}} \sqrt[2n]{2}}{2} - \frac{e^{\frac{i\pi}{2n}} \sqrt[2n]{4}}{2} \right) = \pi i e^{\frac{i\pi}{2n}} \left( \sqrt[2n]{2} - \sqrt[2n]{4} \right)
+\end{align*}
+
+\subsection*{2. Branch Cut Analysis}
+
+Evaluating along the lower edge of the branch cut ($z = x e^{i2\pi}$):
+\[
+\int_{R}^{\varepsilon} f(z) \, dz = \int_{R}^{\varepsilon} \frac{e^{\frac{\ln|z| + i2\pi}{2n}}}{z^2+6z+8} \, dz = \int_{R}^{\varepsilon} \frac{e^{\frac{i\pi}{n}} \cdot e^{\frac{\ln|z|}{2n}}}{z^2+6z+8} \, dz = -e^{\frac{i\pi}{n}} \int_{\varepsilon}^{R} f(z) \, dz
+\]
+
+Summing the upper and lower paths:
+\begin{align*}
+\int_{\varepsilon}^{R} f(z) \, dz + \int_{R}^{\varepsilon} f(z) \, dz &= (1 - e^{\frac{i\pi}{n}}) \int_{\varepsilon}^{R} f(z) \, dz \\
+&= -\frac{e^{\frac{i\pi}{n}} - 1}{2i \cdot e^{\frac{i\pi}{2n}}} \cdot 2i \cdot e^{\frac{i\pi}{2n}} \int_{\varepsilon}^{R} f(z) \, dz \\
+&= -2i e^{\frac{i\pi}{2n}} \sin \frac{\pi}{2n} \int_{\varepsilon}^{R} f(z) \, dz
+\end{align*}
+
+\subsection*{3. Limit Analysis}
+
+For the large arc $\Gamma$ where $z = Re^{i\alpha}$:
+\[
+\left| \int_{\Gamma} f(z) \, dz \right| \le R^{1+\frac{1}{2n}} \int_{0}^{2\pi} \frac{1}{R^2+6R+8} \, d\alpha \xrightarrow{R \to \infty} 0
+\]
+
+For the small arc $\gamma$ where $z = \varepsilon e^{i\alpha}$:
+\[
+\left| \int_{\gamma} f(z) \, dz \right| \le \int_{0}^{2\pi} \frac{\varepsilon^{1+\frac{1}{2n}}}{\varepsilon^2+6\varepsilon+8} \, d\alpha \xrightarrow{\varepsilon \to 0} 0
+\]
+
+\subsection*{4. Final Result}
+
+Equating the residue sum to the path result:
+\[
+\pi i e^{\frac{i\pi}{2n}} \left( \sqrt[2n]{2} - \sqrt[2n]{4} \right) = -2i e^{\frac{i\pi}{2n}} \sin \frac{\pi}{2n} \cdot J
+\]
+\[
+\implies J = \frac{\pi}{2} \left( \sqrt[2n]{4} - \sqrt[2n]{2} \right) \csc \frac{\pi}{2n}
+\]
+
+\end{document}

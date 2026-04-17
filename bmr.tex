@@ -1,0 +1,75 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\title{Complex Contour Integration}
+\subtitle{Evaluating $J = \int_{0}^{\infty} \frac{\sqrt[2n]{x}}{x^2+6x+8} dx$}
+\author{Calculus Derivation}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Problem Definition}
+We aim to evaluate the following real integral:
+$$J = \int_{0}^{\infty} \frac{\sqrt[2n]{x}}{x^2+6x+8} dx$$
+To solve this, we extend the function into the complex plane:
+$$f(z) = \frac{e^{\frac{\ln z}{2n}}}{(z+2)(z+4)}$$
+\textbf{Features of $f(z)$:}
+\begin{itemize}
+    \item Simple poles at $z = -2$ and $z = -4$.
+    \item Branch point at $z = 0$.
+    \item We use a keyhole contour $C$ with a branch cut along the positive real axis.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Residue Calculation}
+Using the Residue Theorem for the poles inside the contour:
+$$\oint_{C} f(z) dz = 2\pi i \sum \text{Res}(f)$$
+Evaluating at $z = -2$ and $z = -4$ (where $z = r e^{i\pi}$):
+\begin{align*}
+\text{Res}(f, -2) &= \frac{e^{\frac{\ln 2 + i\pi}{2n}}}{(-2)+4} = \frac{\sqrt[2n]{2} e^{\frac{i\pi}{2n}}}{2} \\
+\text{Res}(f, -4) &= \frac{e^{\frac{\ln 4 + i\pi}{2n}}}{(-4)+2} = -\frac{\sqrt[2n]{4} e^{\frac{i\pi}{2n}}}{2}
+\end{align*}
+$$\oint_{C} f(z) dz = \pi i e^{\frac{i\pi}{2n}} \left( \sqrt[2n]{2} - \sqrt[2n]{4} \right)$$
+\end{frame}
+
+\begin{frame}{Contour Analysis}
+The integral around $C$ is the sum of four paths:
+$$\oint_{C} f(z) dz = \int_{\Gamma} f(z) dz + \int_{\gamma} f(z) dz + \int_{\text{upper}} f(z) dz + \int_{\text{lower}} f(z) dz$$
+\begin{block}{Vanishing Integrals}
+As $R \to \infty$ and $\varepsilon \to 0$:
+\begin{itemize}
+    \item $\int_{\Gamma} f(z) dz \to 0$ (Large arc)
+    \item $\int_{\gamma} f(z) dz \to 0$ (Small circle around origin)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{The Branch Cut Result}
+On the upper edge ($z=x$): $\int f(z) dz = J$ \\
+On the lower edge ($z=xe^{i2\pi}$): $\int f(z) dz = -e^{\frac{i2\pi}{2n}} J = -e^{\frac{i\pi}{n}} J$
+
+Combining these yields:
+$$(1 - e^{\frac{i\pi}{n}}) J = \oint_{C} f(z) dz$$
+Using the identity $1 - e^{i\theta} = -2i e^{i\theta/2} \sin(\theta/2)$:
+$$-2i e^{\frac{i\pi}{2n}} \sin\left(\frac{\pi}{2n}\right) J = \pi i e^{\frac{i\pi}{2n}} \left( \sqrt[2n]{2} - \sqrt[2n]{4} \right)$$
+\end{frame}
+
+\begin{frame}{Final Result}
+Solving for $J$:
+$$J = \frac{\pi i e^{\frac{i\pi}{2n}} \left( \sqrt[2n]{2} - \sqrt[2n]{4} \right)}{-2i e^{\frac{i\pi}{2n}} \sin\left(\frac{\pi}{2n}\right)}$$
+$$J = \frac{\pi}{2} \left( \sqrt[2n]{4} - \sqrt[2n]{2} \right) \csc\left(\frac{\pi}{2n}\right)$$
+\begin{center}
+    \textbf{Solution Verified}
+\end{center}
+\end{frame}
+
+\end{document}
